@@ -1,8 +1,8 @@
 from sqlalchemy import select
 
-from database import SessionLocal
-from models import Prediction
-from prediction_domain import PredictionRecord
+from web.database import SessionLocal
+from web.models import Prediction
+from web.prediction_domain import PredictionRecord
 
 
 class SqlPredictionRepository:

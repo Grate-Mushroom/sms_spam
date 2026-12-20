@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from prediction_domain import PredictionRecord
+from web.prediction_domain import PredictionRecord
 
 
 class PredictionRepository(Protocol):

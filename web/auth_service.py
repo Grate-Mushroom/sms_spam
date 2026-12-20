@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from typing import Protocol
 
-from auth_domain import Account
+from web.auth_domain import Account
 
 
 class AccountRepository(Protocol):

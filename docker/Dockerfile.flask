@@ -7,10 +7,8 @@ WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --locked --no-dev --no-install-project
 
-COPY web_app.py database.py models.py ml_client.py alembic.ini ./
-COPY auth_domain.py auth_repository.py auth_service.py ./
-COPY prediction_domain.py prediction_repository.py prediction_service.py ./
+COPY alembic.ini ./
 COPY migrations/ ./migrations/
-COPY templates/ ./templates/
+COPY web/ ./web/
 
-CMD ["sh", "-c", ".venv/bin/alembic upgrade head && exec .venv/bin/flask --app web_app run --host 0.0.0.0 --port 5000"]
+CMD ["sh", "-c", ".venv/bin/alembic upgrade head && exec .venv/bin/flask --app web.web_app run --host 0.0.0.0 --port 5000"]

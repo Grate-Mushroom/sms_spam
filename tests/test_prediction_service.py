@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
-from prediction_domain import PredictionRecord
-from prediction_service import PredictionService
+from web.prediction_domain import PredictionRecord
+from web.prediction_service import PredictionService
 
 
 class MemoryRepository:

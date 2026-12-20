@@ -9,11 +9,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.wrappers import Response
 
-from auth_repository import SqlAccountRepository
-from auth_service import AuthService
-from ml_client import predict_sms
-from prediction_repository import SqlPredictionRepository
-from prediction_service import PredictionService
+from web.auth_repository import SqlAccountRepository
+from web.auth_service import AuthService
+from web.ml_client import predict_sms
+from web.prediction_repository import SqlPredictionRepository
+from web.prediction_service import PredictionService
 
 app = Flask(__name__)
 app.logger.setLevel(logging.INFO)

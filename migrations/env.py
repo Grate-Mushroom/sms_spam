@@ -11,8 +11,8 @@ project_folder = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project_folder))
 load_dotenv(project_folder / ".env")
 
-import models  # noqa: F401
-from database import Base
+from web import models  # noqa: F401
+from web.database import Base
 
 config = context.config
 

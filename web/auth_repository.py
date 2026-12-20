@@ -1,9 +1,9 @@
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
-from auth_domain import Account
-from database import SessionLocal
-from models import User
+from web.auth_domain import Account
+from web.database import SessionLocal
+from web.models import User
 
 
 class SqlAccountRepository:
