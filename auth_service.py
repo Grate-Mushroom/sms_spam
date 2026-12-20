@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from typing import Protocol
+
 from auth_domain import Account
+
 
 class AccountRepository(Protocol):
     def add(self, username: str, hashed_password: str) -> bool: ...
@@ -32,6 +34,8 @@ class AuthService:
         if not 3 <= len(username) <= 32 or not 8 <= len(password) <= 128:
             return None
         account = self.accounts.find(username)
-        if account is None or not self.check_password(account.hashed_password, password):
+        if account is None or not self.check_password(
+            account.hashed_password, password
+        ):
             return None
         return account

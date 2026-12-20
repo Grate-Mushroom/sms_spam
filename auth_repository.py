@@ -19,7 +19,9 @@ class SqlAccountRepository:
 
     def find(self, username: str) -> Account | None:
         with SessionLocal() as db:
-            user = db.scalars(select(User).where(User.username == username)).one_or_none()
+            user = db.scalars(
+                select(User).where(User.username == username)
+            ).one_or_none()
             if user is None:
                 return None
             return Account(user.id, user.username, user.hashed_password)

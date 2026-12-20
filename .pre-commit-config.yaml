@@ -1,0 +1,29 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff — проверка кода
+        entry: uv run --locked ruff check .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: Ruff — проверка форматирования
+        entry: uv run --locked ruff format --check .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: mypy
+        name: mypy — проверка типов
+        entry: uv run --locked mypy .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: conventional-commit
+        name: Commitizen — проверка сообщения коммита
+        entry: uv run --locked cz check --commit-msg-file
+        language: system
+        stages: [commit-msg]

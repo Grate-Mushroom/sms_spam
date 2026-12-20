@@ -5,17 +5,16 @@ Revises: b26ac90f7fcc
 Create Date: 2026-12-20 19:36:01.197427
 
 """
-from typing import Sequence, Union
+
+from collections.abc import Sequence
 
 from alembic import op
-import sqlalchemy as sa
-
 
 # revision identifiers, used by Alembic.
-revision: str = '501e9118ccca'
-down_revision: Union[str, Sequence[str], None] = 'b26ac90f7fcc'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+revision: str = "501e9118ccca"
+down_revision: str | Sequence[str] | None = "b26ac90f7fcc"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -32,4 +31,3 @@ def downgrade() -> None:
     op.alter_column("predictions", "input_data", new_column_name="message")
     op.alter_column("users", "hashed_password", new_column_name="password_hash")
     op.alter_column("users", "username", new_column_name="email")
-

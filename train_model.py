@@ -47,20 +47,24 @@ def main() -> None:
         stratify=labels,
     )
 
-    model = Pipeline([
-        ("words", TfidfVectorizer()),
-        ("classifier", LogisticRegression(max_iter=1000, class_weight="balanced")),
-    ])
+    model = Pipeline(
+        [
+            ("words", TfidfVectorizer()),
+            ("classifier", LogisticRegression(max_iter=1000, class_weight="balanced")),
+        ]
+    )
 
     model.fit(x_train, y_train)
 
-    print(classification_report(
-        y_test,
-        model.predict(x_test),
-        labels=["ham", "spam"],
-        target_names=["Обычное SMS", "Спам"],
-        zero_division=0,
-    ))
+    print(
+        classification_report(
+            y_test,
+            model.predict(x_test),
+            labels=["ham", "spam"],
+            target_names=["Обычное SMS", "Спам"],
+            zero_division=0,
+        )
+    )
 
     model_folder = PROJECT_FOLDER / "artifacts"
     model_folder.mkdir(exist_ok=True)

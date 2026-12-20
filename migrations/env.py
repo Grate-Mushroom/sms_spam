@@ -1,6 +1,6 @@
-from logging.config import fileConfig
 import os
 import sys
+from logging.config import fileConfig
 from pathlib import Path
 
 from alembic import context
@@ -11,8 +11,8 @@ project_folder = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project_folder))
 load_dotenv(project_folder / ".env")
 
+import models  # noqa: F401
 from database import Base
-import models
 
 config = context.config
 
@@ -20,6 +20,8 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL нету")
 
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 target_metadata = Base.metadata
