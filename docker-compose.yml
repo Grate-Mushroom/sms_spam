@@ -18,7 +18,7 @@ services:
   fastapi:
     build:
       context: .
-      dockerfile: Dockerfile.fastapi
+      dockerfile: docker/Dockerfile.fastapi
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -30,7 +30,7 @@ services:
   flask:
     build:
       context: .
-      dockerfile: Dockerfile.flask
+      dockerfile: docker/Dockerfile.flask
     environment:
       DATABASE_URL: "${DOCKER_DATABASE_URL:?Set DOCKER_DATABASE_URL in .env}"
       ML_API_URL: "http://fastapi:8000"
