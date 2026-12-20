@@ -1,24 +1,30 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1>Проверка SMS</h1>
+<h1>Проверка SMS</h1>
 
-    <form method="post" action="{{ url_for('logout') }}" class="mb-3">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" class="btn btn-outline-secondary">Выйти</button>
-    </form>
+<p>
+    <a href="{{ url_for('history') }}" class="btn btn-outline-primary">
+        История проверок
+    </a>
+</p>
 
-    <form method="post" class="mb-3">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<form method="post" action="{{ url_for('logout') }}" class="mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-outline-secondary">Выйти</button>
+</form>
 
-        <label for="text" class="form-label">Текст SMS</label>
-        <textarea id="text" name="text" class="form-control mb-3"
-                  rows="4" maxlength="1000" required>{{ text }}</textarea>
+<form method="post" class="mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <button type="submit" class="btn btn-primary">Проверить</button>
-    </form>
+    <label for="text" class="form-label">Текст SMS</label>
+    <textarea id="text" name="text" class="form-control mb-3"
+              rows="4" maxlength="1000" required>{{ text }}</textarea>
 
-    {% if result %}
-        <p class="alert alert-info">{{ result }}</p>
-    {% endif %}
+    <button type="submit" class="btn btn-primary">Проверить</button>
+</form>
+
+{% if result %}
+    <p class="alert alert-info">{{ result }}</p>
+{% endif %}
 {% endblock %}

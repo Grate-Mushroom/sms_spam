@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>История проверок</h1>
+
+<p>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+        К проверке SMS
+    </a>
+</p>
+
+{% if records %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Текст SMS</th>
+                    <th>Результат</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+                        <td>{{ record.input_data }}</td>
+                        <td>
+                            {% if record.prediction == "spam" %}
+                                Спам
+                            {% else %}
+                                Обычное SMS
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p>Пока проверок небыло.</p>
+{% endif %}
+{% endblock %}
