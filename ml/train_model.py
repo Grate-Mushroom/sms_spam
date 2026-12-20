@@ -12,7 +12,7 @@ DATA_FILE = PROJECT_FOLDER / "data" / "SMSSpamCollection"
 
 
 def read_messages(file_path: Path) -> tuple[list[str], list[str]]:
-    """Читает SMS и убирает точные дубликаты."""
+    # Читает SMS.
     labels_by_text: dict[str, set[str]] = {}
 
     for line in file_path.read_text(encoding="utf-8-sig").splitlines():

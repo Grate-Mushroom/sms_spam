@@ -28,8 +28,7 @@ FastAPI обучает модель при сборке Docker-образа, п�
    Copy-Item .env.example .env
    ```
 
-   Если `.env` уже существует, не перезаписывайте его. Для нового `.env`
-   сгенерируйте ключ и замените `replace_with_random_secret` на вывод команды:
+   Для нового `.env` замените `PASSWORD` на свой пароль и замените `random_secret` на ключ сгенерированный командой:
 
    ```powershell
    docker run --rm python:3.12-slim python -c "import secrets; print(secrets.token_hex(32))"

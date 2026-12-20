@@ -38,10 +38,10 @@ def predict(message: SmsRequest) -> SmsResult:
         label = model.predict([message.text])[0]
         result = SmsResult(label=label)
     except Exception as error:
-        logger.error("Не удалось выполнить предсказание: %s", type(error).__name__)
+        logger.error("Не удалось выполнить классификацию: %s", type(error).__name__)
         raise
 
-    logger.info("Предсказание выполнено")
+    logger.info("Классификация выполнена")
     return result
 
 

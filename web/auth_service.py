@@ -23,7 +23,7 @@ class AuthService:
 
     def register(self, username: str, password: str) -> str | None:
         if not 3 <= len(username) <= 32 or not username.isalnum():
-            return "Логин: от 3 до 32 букв или цифр."
+            return "Логин: от 3 до 32 латинских букв или цифр."
         if not 8 <= len(password) <= 128:
             return "Пароль: от 8 до 128 символов."
         if not self.accounts.add(username, self.hash_password(password)):

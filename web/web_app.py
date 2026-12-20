@@ -40,7 +40,7 @@ def register() -> str | Response:
 
         if error is None:
             app.logger.info("Создана учётная запись")
-            flash("Учётная запись создана. Теперь войди.")
+            flash("Учётная запись создана. Выполните вход.")
             return redirect(url_for("login"))
 
         flash(error)
@@ -84,7 +84,7 @@ def index() -> str | Response:
         text = request.form.get("text", "").strip()
 
         if not 1 <= len(text) <= 1000:
-            flash("Введи от 1 до 1000 символов.")
+            flash("Введите от 1 до 1000 символов.")
         else:
             try:
                 label = predict_sms(api_url, text)
