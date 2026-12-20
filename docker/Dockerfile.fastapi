@@ -7,8 +7,8 @@ WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --locked --no-dev --no-install-project
 
-COPY sms_api.py train_model.py ./
+COPY ml/ ./ml/
 COPY data/SMSSpamCollection ./data/SMSSpamCollection
-RUN .venv/bin/python train_model.py
+RUN .venv/bin/python -m ml.train_model
 
-CMD [".venv/bin/uvicorn", "sms_api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD [".venv/bin/uvicorn", "ml.sms_api:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -9,7 +9,7 @@ from sklearn.pipeline import Pipeline
 
 logger = logging.getLogger("uvicorn.error.sms_api")
 
-model_path = Path(__file__).parent / "artifacts" / "sms_model.joblib"
+model_path = Path(__file__).resolve().parents[1] / "artifacts" / "sms_model.joblib"
 
 try:
     model = cast(Pipeline, load(model_path))
