@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from typing import Literal, cast
 
@@ -6,8 +7,17 @@ from joblib import load
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.pipeline import Pipeline
 
+logger = logging.getLogger("uvicorn.error.sms_api")
+
 model_path = Path(__file__).parent / "artifacts" / "sms_model.joblib"
-model = cast(Pipeline, load(model_path))
+
+try:
+    model = cast(Pipeline, load(model_path))
+except Exception as error:
+    logger.error("Не удалось загрузить модель SMS: %s", type(error).__name__)
+    raise
+
+logger.info("Модель классификации SMS загружена")
 
 app = FastAPI(title="Проверка SMS")
 
@@ -24,8 +34,15 @@ class SmsResult(BaseModel):
 
 @app.post("/predict")
 def predict(message: SmsRequest) -> SmsResult:
-    label = model.predict([message.text])[0]
-    return SmsResult(label=label)
+    try:
+        label = model.predict([message.text])[0]
+        result = SmsResult(label=label)
+    except Exception as error:
+        logger.error("Не удалось выполнить предсказание: %s", type(error).__name__)
+        raise
+
+    logger.info("Предсказание выполнено")
+    return result
 
 
 @app.get("/health")
