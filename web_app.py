@@ -1,3 +1,4 @@
+import logging
 import os
 from secrets import token_hex
 
@@ -15,6 +16,7 @@ from prediction_repository import SqlPredictionRepository
 from prediction_service import PredictionService
 
 app = Flask(__name__)
+app.logger.setLevel(logging.INFO)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or token_hex(32)
 CSRFProtect(app)
 
