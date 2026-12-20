@@ -3,6 +3,11 @@
 {% block content %}
     <h1>Проверка SMS</h1>
 
+    <form method="post" action="{{ url_for('logout') }}" class="mb-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline-secondary">Выйти</button>
+    </form>
+
     <form method="post" class="mb-3">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 

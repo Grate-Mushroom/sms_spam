@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ "Регистрация" if registering else "Вход" }}</h1>
+
+<form method="post" class="mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="username" class="form-label">Логин</label>
+    <input id="username" name="username" class="form-control mb-3"
+           maxlength="32" autocomplete="username" required>
+
+    <label for="password" class="form-label">Пароль</label>
+    <input id="password" name="password" type="password" class="form-control mb-3"
+           maxlength="128" required
+           autocomplete="{{ 'new-password' if registering else 'current-password' }}">
+
+    <button type="submit" class="btn btn-primary">
+        {{ "Зарегистрироваться" if registering else "Войти" }}
+    </button>
+</form>
+
+{% if registering %}
+    <a href="{{ url_for('login') }}">Уже есть учётная запись? Войти</a>
+{% else %}
+    <a href="{{ url_for('register') }}">Создать учётную запись</a>
+{% endif %}
+{% endblock %}

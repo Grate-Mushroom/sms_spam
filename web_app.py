@@ -2,7 +2,13 @@ import os
 from secrets import token_hex
 
 import httpx
-from flask import Flask, flash, render_template, request
+from flask import Flask, flash, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.wrappers import Response
+
+from auth_repository import SqlAccountRepository
+from auth_service import AuthService
+
 from flask_wtf.csrf import CSRFProtect
 
 from ml_client import predict_sms
@@ -13,9 +19,51 @@ CSRFProtect(app)
 
 api_url = os.getenv("ML_API_URL", "http://127.0.0.1:8000")
 
+auth = AuthService(
+    SqlAccountRepository(),
+    generate_password_hash,
+    check_password_hash,
+)
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register() -> str | Response:
+    if request.method == "POST":
+        username = request.form.get("username", "").strip().lower()
+        password = request.form.get("password", "")
+        error = auth.register(username, password)
+        if error is None:
+            app.logger.info("Создана учётная запись")
+            flash("Учётная запись создана. Войдите в учетную запись.")
+            return redirect(url_for("login"))
+        flash(error)
+    return render_template("auth.html", registering=True)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login() -> str | Response:
+    if request.method == "POST":
+        username = request.form.get("username", "").strip().lower()
+        password = request.form.get("password", "")
+        account = auth.login(username, password)
+        if account is not None:
+            session.clear()
+            session["user_id"] = account.id
+            app.logger.info("Вход выполнен")
+            return redirect(url_for("index"))
+        flash("Неверный логин или пароль.")
+    return render_template("auth.html", registering=False)
+
+
+@app.post("/logout")
+def logout() -> Response:
+    session.clear()
+    return redirect(url_for("login"))
 
 @app.route("/", methods=["GET", "POST"])
-def index() -> str:
+def index() -> str | Response:
+    if "user_id" not in session:
+        return redirect(url_for("login"))
     text = ""
     result = None
 
@@ -23,7 +71,7 @@ def index() -> str:
         text = request.form.get("text", "").strip()
 
         if not 1 <= len(text) <= 1000:
-            flash("Введи от 1 до 1000 символов.")
+            flash("Введите от 1 до 1000 символов.")
         else:
             try:
                 label = predict_sms(api_url, text)
